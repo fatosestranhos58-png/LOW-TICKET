@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(97.7% 0.009 79);
+  --foreground: oklch(29% 0.035 49);
+  --primary: oklch(59% 0.104 74);
+  --primary-foreground: oklch(99% 0.008 79);
+  --secondary: oklch(94.4% 0.017 76);
+  --muted-foreground: oklch(49% 0.026 56);
+  --border: oklch(86.5% 0.032 76);
+  --card: oklch(99.4% 0.004 79);
+  --cocoa: oklch(27% 0.038 47);
+  --cocoa-light: oklch(39% 0.045 49);
+  --gold-soft: oklch(81% 0.073 77);
+  --sage: oklch(50% 0.032 126);
+  --rose: oklch(65% 0.059 34);
+  --sand: oklch(70% 0.07 76);
+  --shadow-editorial: 0 20px 50px oklch(25% 0.035 49 / 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.hero-canvas {
+  background-image:
+    radial-gradient(at 78% 40%, oklch(94.4% 0.017 76), transparent 48%),
+    linear-gradient(135deg, oklch(97.7% 0.009 79), oklch(99.4% 0.004 79));
+}
+
+.countdown-banner {
+  background-image: linear-gradient(
+    90deg,
+    oklch(55% 0.098 72),
+    oklch(62% 0.095 75),
+    oklch(55% 0.098 72)
+  );
+  color: var(--primary-foreground);
+}
+
+.cta-gold {
+  background-image: linear-gradient(
+    120deg,
+    oklch(59% 0.104 74),
+    oklch(70% 0.07 76)
+  );
+  color: var(--primary-foreground);
+  border: 1px solid oklch(59% 0.104 74);
+  box-shadow: 0 12px 26px oklch(55% 0.095 72 / 0.22);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.cta-gold:focus-visible {
+  outline: 2px solid var(--cocoa);
+  outline-offset: 2px;
+}
+
+.plan-card-basic {
+  background-image: linear-gradient(
+    155deg,
+    oklch(99.4% 0.004 79),
+    oklch(97.7% 0.009 79)
+  );
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 36px oklch(25% 0.035 49 / 0.06);
+}
+
+.plan-card-featured {
+  background-image: linear-gradient(
+    155deg,
+    oklch(99.4% 0.004 79),
+    oklch(94.4% 0.017 76)
+  );
+  border: 1px solid var(--primary);
+  box-shadow: var(--shadow-editorial);
+}
+
+.bonus-book-cover {
+  transform: perspective(700px) rotateY(-12deg) rotateZ(-1deg);
+  box-shadow:
+    -7px 0 0 oklch(25% 0.035 49 / 0.22),
+    10px 18px 28px oklch(25% 0.035 49 / 0.22);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bonus-card:hover .bonus-book-cover {
+  transform: perspective(700px) rotateY(-4deg) rotateZ(0deg) translateY(-3px);
+  box-shadow:
+    -5px 0 0 oklch(25% 0.035 49 / 0.25),
+    12px 22px 32px oklch(25% 0.035 49 / 0.26);
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 95s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-right 105s linear infinite;
+}
+
+.marquee-track-eggs-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 68s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track-left,
+.marquee-viewport:hover .marquee-track-right,
+.marquee-viewport:hover .marquee-track-eggs-left {
+  animation-play-state: paused;
+}
+
+@keyframes arrow-bounce-up {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-bounce-up {
+  animation: arrow-bounce-up 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-gold,
+  .bonus-book-cover {
+    transition: none;
+  }
+  .animate-bounce-up {
+    animation: none;
+  }
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+  .marquee-track-left,
+  .marquee-track-right,
+  .marquee-track-eggs-left {
+    animation: none;
+  }
+}

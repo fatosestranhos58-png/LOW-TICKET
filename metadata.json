@@ -1,0 +1,6 @@
+{
+  "name": "150 Receitas de Ovos de Páscoa",
+  "description": "Coleção digital com 150 receitas de ovos de Páscoa, 4 bônus exclusivos e garantia de 7 dias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
