@@ -14,22 +14,14 @@ export function FaqSection() {
       id="duvidas"
       className="w-full bg-[var(--background)] px-6 py-10 sm:py-12"
     >
-      <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+      <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-6 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
         <div>
-          <p className="text-[11px] font-medium tracking-[0.18em] text-[var(--muted-foreground)] uppercase">
-            ANTES DE COLOCAR A MÃO NA MASSA
-          </p>
-
-          <h2 className="font-display text-balance mt-4 text-[clamp(2rem,3.4vw,2.85rem)] font-medium leading-[1.12] tracking-[-0.01em] text-[var(--foreground)]">
+          <h2 className="font-display text-balance text-[clamp(2.1rem,3.6vw,2.85rem)] font-medium leading-[1.1] tracking-[-0.01em] text-[var(--foreground)]">
             Ficou com{' '}
             <em className="block font-medium italic text-[var(--primary)]">
               alguma dúvida?
             </em>
           </h2>
-
-          <p className="mt-4 max-w-[320px] text-[15px] leading-[1.65] text-[var(--muted-foreground)]">
-            As respostas para escolher seu plano com mais segurança.
-          </p>
         </div>
 
         <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">

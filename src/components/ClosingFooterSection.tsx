@@ -35,7 +35,7 @@ export function ClosingFooterSection() {
           <p className="font-semibold text-[var(--foreground)]">
             150 Receitas de Ovos de Páscoa
           </p>
-          <p className="mt-1">Produto digital · Imagens e capas ilustrativas</p>
+          <p className="mt-1">Produto digital</p>
         </div>
 
         <div className="flex flex-col items-start gap-2 sm:items-end">

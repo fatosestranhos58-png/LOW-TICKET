@@ -1,4 +1,5 @@
 export const HERO_BUNDLE_IMAGE = '/assets/hero_pascoa_cutout.png';
+export const POPUP_CHECKOUT_URL = 'https://app.zuptos.com.br/checkout/437a1e7084e58d39';
 
 export interface BonusItem {
   id: string;
@@ -79,6 +80,7 @@ export interface PlanItem {
   features: string[];
   excludedFeatures?: string[];
   ctaLabel: string;
+  checkoutUrl: string;
   featured: boolean;
   topBadge?: string;
   imageSrc?: string;
@@ -105,6 +107,7 @@ export const PLANS: PlanItem[] = [
       'Garantia de 7 dias',
     ],
     ctaLabel: 'Quero o plano completo',
+    checkoutUrl: 'https://app.zuptos.com.br/checkout/dcf495d0a6da1fbd',
     featured: true,
     topBadge: 'PLANO MAIS COMPRADO!',
     imageSrc: HERO_BUNDLE_IMAGE,
@@ -122,6 +125,7 @@ export const PLANS: PlanItem[] = [
     ],
     excludedFeatures: ['Sem bônus incluídos', 'Sem suporte prioritário'],
     ctaLabel: 'Quero o plano básico',
+    checkoutUrl: 'https://app.zuptos.com.br/checkout/b4537b414516c688',
     featured: false,
   },
 ];
@@ -137,13 +141,13 @@ export const FAQ_ITEMS: FaqEntry[] = [
     id: 'recebimento',
     question: 'Como vou receber o material?',
     answer:
-      'O material é digital. As orientações de recebimento serão informadas no checkout do plano escolhido.',
+      'O material é 100% digital. Assim que a compra for confirmada, você recebe tudo diretamente no seu WhatsApp e no seu e-mail.',
   },
   {
     id: 'acesso',
     question: 'O acesso é imediato?',
     answer:
-      'O prazo de liberação depende da confirmação do pagamento. Confira as condições no checkout antes de comprar.',
+      'Sim, o acesso é imediato! Você recebe o material na hora no seu WhatsApp e no seu e-mail.',
   },
   {
     id: 'experiencia',

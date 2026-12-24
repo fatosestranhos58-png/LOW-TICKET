@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -7,11 +7,14 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { PLANS } from '../data/salesContent';
+import { PLANS, POPUP_CHECKOUT_URL } from '../data/salesContent';
 import { formatBRLParts } from '../utils/easter';
 import { InstantDeliveryNote } from './InstantDeliveryNote';
+import { UpsellModal } from './UpsellModal';
 
 export function PlansSection() {
+  const [showUpsell, setShowUpsell] = useState(false);
+  const basicPlan = PLANS.find((plan) => plan.id === 'basico');
   return (
     <section
       id="planos"
@@ -122,19 +125,26 @@ export function PlansSection() {
                 </ul>
 
                 <div className="mt-auto">
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    className={`flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-[4px] px-6 py-3.5 text-sm font-bold whitespace-nowrap opacity-95 ${
-                      plan.featured
-                        ? 'cta-gold'
-                        : 'border border-[var(--primary)] bg-transparent text-[var(--foreground)]'
-                    }`}
-                  >
-                    <span>{plan.ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </button>
+                  {plan.featured ? (
+                    <a
+                      href={plan.checkoutUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cta-gold flex w-full items-center justify-center gap-2 rounded-[4px] px-6 py-3.5 text-sm font-bold whitespace-nowrap"
+                    >
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setShowUpsell(true)}
+                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-[var(--primary)] bg-transparent px-6 py-3.5 text-sm font-bold whitespace-nowrap text-[var(--foreground)] transition-colors hover:bg-[var(--secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+                    >
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </button>
+                  )}
 
                   <InstantDeliveryNote className="mt-3" />
                 </div>
@@ -144,6 +154,15 @@ export function PlansSection() {
           })}
         </div>
       </div>
+
+      {basicPlan && (
+        <UpsellModal
+          open={showUpsell}
+          onClose={() => setShowUpsell(false)}
+          popupCheckoutUrl={POPUP_CHECKOUT_URL}
+          basicCheckoutUrl={basicPlan.checkoutUrl}
+        />
+      )}
     </section>
   );
 }
